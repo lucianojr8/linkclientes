@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta property="og:title" content="Vamos marcar? · Atende Certo IA" />
+    <meta property="og:description" content="Escolha online ou presencial e veja os horários livres." />
+    <meta property="og:image" content="https://gestao.atendecertoia.com.br/marcar/logo.png" />
+    <link rel="icon" href="data:," />
+    <title>Vamos marcar? · Atende Certo IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --navy:#081831;
+        --navy-deep:#050f22;
+        --white:#ffffff;
+        --slate:#9db1cc;
+        --slate-dim:#7186a5;
+        --line:rgba(178,198,226,.5);
+        --line-soft:rgba(178,198,226,.22);
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%;overflow-x:clip}
+      body{
+        margin:0;
+        overflow-x:clip;
+        min-height:100dvh;
+        color:var(--white);
+        font-family:"Jost",sans-serif;
+        line-height:1.45;
+        background:
+          radial-gradient(120% 55% at 50% -6%, #1d3a68 0%, rgba(29,58,104,0) 60%),
+          radial-gradient(90% 60% at 50% 115%, #10264a 0%, rgba(16,38,74,0) 55%),
+          linear-gradient(180deg, #0a1e3e 0%, var(--navy) 45%, var(--navy-deep) 100%);
+        background-color:var(--navy-deep);
+        display:flex;
+        justify-content:center;
+      }
+
+      .page{
+        width:100%;
+        max-width:480px;
+        min-height:100dvh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        padding:44px 26px 26px;
+        text-align:center;
+      }
+
+      /* ---------- Topo ---------- */
+      header{display:flex;flex-direction:column;align-items:center}
+      .logo-wrap{
+        position:relative;
+        line-height:0;
+      }
+      .logo-wrap::before{
+        content:"";
+        position:absolute;
+        inset:-46px -48px;
+        background:radial-gradient(50% 50% at 50% 50%, rgba(64,132,214,.34) 0%, rgba(64,132,214,.12) 45%, rgba(64,132,214,0) 72%);
+        filter:blur(6px);
+        pointer-events:none;
+      }
+      .logo-wrap img{
+        position:relative;
+        width:262px;
+        max-width:76vw;
+        height:auto;
+      }
+      .tagline-en{
+        margin:24px 0 0;
+        font-size:.64rem;
+        font-weight:500;
+        letter-spacing:.34em;
+        text-indent:.34em;
+        text-transform:uppercase;
+        color:var(--slate);
+        white-space:nowrap;
+      }
+      .rule{
+        width:54px;
+        border:0;
+        border-top:1px solid var(--line-soft);
+        margin:26px auto 0;
+      }
+
+      /* ---------- Título ---------- */
+      h1{
+        margin:30px 0 0;
+        font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+        font-size:3.05rem;
+        font-weight:600;
+        line-height:1.08;
+        letter-spacing:.01em;
+        color:var(--white);
+      }
+      .subtitle{
+        margin:12px 0 0;
+        font-size:1.02rem;
+        font-weight:400;
+        letter-spacing:.04em;
+        color:var(--slate);
+      }
+
+      /* ---------- Fluxo ---------- */
+      main{
+        width:100%;
+        margin-top:34px;
+        display:flex;
+        flex-direction:column;
+      }
+      .choices{display:grid;gap:14px;width:100%}
+      .choice{
+        width:100%;
+        height:64px;
+        padding:0 18px;
+        background:transparent;
+        border:1px solid var(--line);
+        border-radius:16px;
+        color:var(--white);
+        font-family:inherit;
+        font-size:1.08rem;
+        font-weight:500;
+        letter-spacing:.03em;
+        white-space:nowrap;
+        cursor:pointer;
+        -webkit-tap-highlight-color:transparent;
+        transition:background .18s ease,border-color .18s ease;
+      }
+      .choice:active{background:rgba(255,255,255,.08)}
+      .choice[aria-pressed="true"]{
+        background:rgba(255,255,255,.13);
+        border-color:rgba(220,232,248,.85);
+      }
+      .choice.sub{height:56px;font-size:1rem}
+
+      .panel{margin-top:22px;width:100%}
+      .panel[hidden]{display:none}
+      @media (prefers-reduced-motion: no-preference){
+        .panel{animation:fade .3s ease both}
+        @keyframes fade{from{opacity:0}to{opacity:1}}
+      }
+      .panel-note{
+        margin:0;
+        font-size:1rem;
+        font-weight:400;
+        color:var(--slate);
+        line-height:1.55;
+      }
+      .panel-note strong{color:var(--white);font-weight:500}
+
+      .action-btn{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        width:100%;
+        min-height:56px;
+        margin-top:18px;
+        padding:13px 16px;
+        background:var(--white);
+        color:#0a1e3e;
+        border-radius:14px;
+        text-decoration:none;
+        font-size:.8rem;
+        font-weight:600;
+        letter-spacing:.22em;
+        text-indent:.12em;
+        text-transform:uppercase;
+        text-align:center;
+      }
+      .action-btn:active{opacity:.88}
+
+      /* ---------- Cartão do coworking ---------- */
+      .cowork{
+        border:1px solid var(--line-soft);
+        border-radius:18px;
+        padding:10px;
+        background:rgba(255,255,255,.04);
+      }
+      .cowork img{
+        display:block;
+        width:100%;
+        height:168px;
+        object-fit:cover;
+        object-position:center 38%;
+        border-radius:10px;
+      }
+      .cowork-body{padding:16px 8px 8px}
+      .cowork-name{
+        margin:0;
+        font-family:"Cormorant Garamond",Georgia,serif;
+        font-size:1.45rem;
+        font-weight:600;
+        color:var(--white);
+      }
+      .cowork-addr{
+        margin:6px 0 0;
+        font-size:.98rem;
+        font-weight:400;
+        color:var(--slate);
+        line-height:1.55;
+      }
+      .cowork-addr strong{color:var(--white);font-weight:500}
+      .maps-btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        min-height:46px;
+        margin-top:14px;
+        padding:9px 20px;
+        border:1px solid var(--line);
+        border-radius:12px;
+        color:var(--white);
+        text-decoration:none;
+        font-size:.72rem;
+        font-weight:600;
+        letter-spacing:.2em;
+        text-indent:.08em;
+        text-transform:uppercase;
+      }
+      .maps-btn:active{background:rgba(255,255,255,.08)}
+
+      /* ---------- Cartão virtual ---------- */
+      .card-link{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        min-height:48px;
+        margin-top:26px;
+        padding:10px 14px;
+        color:#c9d7ec;
+        text-decoration:none;
+        font-size:1rem;
+        font-weight:400;
+        letter-spacing:.03em;
+      }
+      .card-link:active{color:var(--white)}
+
+      /* ---------- Rodapé ---------- */
+      footer{margin-top:auto;padding-top:36px}
+      .foot-name{
+        font-size:.64rem;
+        font-weight:500;
+        letter-spacing:.34em;
+        text-indent:.34em;
+        text-transform:uppercase;
+        color:var(--slate-dim);
+        white-space:nowrap;
+      }
+
+      @media (max-width:380px){
+        .page{padding:36px 20px 22px}
+        h1{font-size:2.7rem}
+        .tagline-en{letter-spacing:.26em;text-indent:.26em}
+      }
+      @media (min-width:640px){
+        .page{padding-top:56px}
+        .cowork img{height:200px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <header>
+        <span class="logo-wrap">
+          <img src="logo.png" alt="Atende Certo IA" />
+        </span>
+        <p class="tagline-en">Intelligent Customer Operations</p>
+        <hr class="rule" aria-hidden="true" />
+      </header>
+
+      <h1>Vamos marcar?</h1>
+      <p class="subtitle">IA aplicada à gestão</p>
+
+      <main>
+        <div class="choices" role="group" aria-label="Formato da conversa">
+          <button type="button" class="choice" id="btn-online" aria-pressed="false">Online</button>
+          <button type="button" class="choice" id="btn-presencial" aria-pressed="false">Presencial</button>
+        </div>
+
+        <!-- Online -->
+        <section class="panel" id="panel-online" hidden aria-live="polite">
+          <p class="panel-note">A conversa é no <strong>Google Meet</strong> — o link chega na confirmação da marcação.</p>
+          <a class="action-btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ299Jt0_32McFHPYF6l4DX_-EF_E3hG23jcSTeGfhn7TWcrqT64hIm06IRdhwxUAZbsGh8nS1sx" target="_blank" rel="noopener">
+            <span>Ver horários livres</span>
+          </a>
+        </section>
+
+        <!-- Presencial -->
+        <section class="panel" id="panel-presencial" hidden>
+          <div class="choices" role="group" aria-label="Quem vai até quem">
+            <button type="button" class="choice sub" id="btn-vem" aria-pressed="false">Você vem até mim</button>
+            <button type="button" class="choice sub" id="btn-vou" aria-pressed="false">Eu vou até você</button>
+          </div>
+
+          <!-- Você vem até mim: coworking -->
+          <section class="panel" id="panel-vem" hidden aria-live="polite">
+            <div class="cowork">
+              <img src="coworking.webp" alt="Sala de reunião do Fábrica Coworking, com mesa ampla, cadeiras e TV com a marca Fábrica na parede" />
+              <div class="cowork-body">
+                <p class="cowork-name">Fábrica Coworking</p>
+                <p class="cowork-addr">
+                  <strong>Rua Domingos Marreiros, 1609</strong> — Fátima, Belém/PA<br />
+                  CEP 66060-162 · Seg a sex, 8h às 18h
+                </p>
+                <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=F%C3%A1brica+Coworking+Rua+Domingos+Marreiros+1609+F%C3%A1tima+Bel%C3%A9m+PA" target="_blank" rel="noopener">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Ver no Google Maps</span>
+                </a>
+              </div>
+            </div>
+            <a class="action-btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ299Jt0_32McFHPYF6l4DX_-EF_E3hG23jcSTeGfhn7TWcrqT64hIm06IRdhwxUAZbsGh8nS1sx" target="_blank" rel="noopener">
+              <span>Ver horários livres</span>
+            </a>
+          </section>
+
+          <!-- Eu vou até você -->
+          <section class="panel" id="panel-vou" hidden aria-live="polite">
+            <p class="panel-note">Eu vou até você — <strong>o endereço a gente combina na conversa</strong>. É só escolher o dia e a hora.</p>
+            <a class="action-btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ299Jt0_32McFHPYF6l4DX_-EF_E3hG23jcSTeGfhn7TWcrqT64hIm06IRdhwxUAZbsGh8nS1sx" target="_blank" rel="noopener">
+              <span>Ver horários livres</span>
+            </a>
+          </section>
+        </section>
+
+        <div>
+          <a class="card-link" href="https://atendecertoia.com.br/Cartao_AtendeCerto-1.html" target="_blank" rel="noopener">Ver cartão virtual&nbsp;&nbsp;→</a>
+        </div>
+      </main>
+
+      <footer>
+        <div class="foot-name">Luciano Jr. · Belém</div>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var btnOnline = document.getElementById('btn-online');
+        var btnPresencial = document.getElementById('btn-presencial');
+        var btnVem = document.getElementById('btn-vem');
+        var btnVou = document.getElementById('btn-vou');
+        var panelOnline = document.getElementById('panel-online');
+        var panelPresencial = document.getElementById('panel-presencial');
+        var panelVem = document.getElementById('panel-vem');
+        var panelVou = document.getElementById('panel-vou');
+
+        function press(btn, on) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+        function show(el) { el.hidden = false; }
+        function hide(el) { el.hidden = true; }
+        function reveal(el) {
+          requestAnimationFrame(function () {
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+
+        btnOnline.addEventListener('click', function () {
+          press(btnOnline, true);
+          press(btnPresencial, false);
+          hide(panelPresencial);
+          press(btnVem, false);
+          press(btnVou, false);
+          hide(panelVem);
+          hide(panelVou);
+          show(panelOnline);
+          reveal(panelOnline);
+        });
+
+        btnPresencial.addEventListener('click', function () {
+          press(btnPresencial, true);
+          press(btnOnline, false);
+          hide(panelOnline);
+          show(panelPresencial);
+          reveal(panelPresencial);
+        });
+
+        btnVem.addEventListener('click', function () {
+          press(btnVem, true);
+          press(btnVou, false);
+          hide(panelVou);
+          show(panelVem);
+          reveal(panelVem);
+        });
+
+        btnVou.addEventListener('click', function () {
+          press(btnVou, true);
+          press(btnVem, false);
+          hide(panelVem);
+          show(panelVou);
+          reveal(panelVou);
+        });
+      })();
+    </script>
+  </body>
+</html>
