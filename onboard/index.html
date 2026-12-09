@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Onboard · IA + CRM · Atende Certo IA</title>
+<meta property="og:title" content="Seu onboard · IA + CRM">
+<meta property="og:description" content="O passo a passo pra deixar seu atendimento com IA funcionando.">
+<meta property="og:image" content="https://gestao.atendecertoia.com.br/onboard/logo.png">
+<style>
+@font-face{font-family:'Telegraf';src:url(fonts/Telegraf-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Telegraf';src:url(fonts/Telegraf-800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Garet';src:url(fonts/Garet-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Garet';src:url(fonts/Garet-800.woff2) format('woff2');font-weight:800}
+:root{--navy:#0A2F59;--navy-deep:#041B33;--azul:#14B4F2;--azul-m:#0B97D5;--cinza:#5A6B80;--fundo:#F4F8FB;--linha:#DCE5EE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Garet',system-ui,sans-serif;color:var(--navy);background:var(--fundo);line-height:1.6;font-size:16px}
+.topo{background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 100%);color:#fff;text-align:center;padding:44px 22px 38px}
+.topo img{width:200px;max-width:60vw;height:auto}
+.topo .tag{margin:12px 0 0;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.topo .kicker{margin:30px 0 0;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--azul)}
+.topo h1{font-family:'Telegraf';font-weight:800;font-size:30px;line-height:1.15;margin:8px 0 10px}
+.topo p.sub{margin:0 auto;max-width:420px;color:#C9D7EC;font-size:15.5px}
+main{max-width:640px;margin:0 auto;padding:24px 18px 50px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:22px 20px;margin-bottom:16px;scroll-margin-top:16px}
+h2{font-family:'Telegraf';font-weight:800;font-size:20px;line-height:1.25;margin:0 0 10px;display:flex;gap:12px;align-items:flex-start}
+h2 .n{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;transform:skewX(-8deg)}
+h2 .n b{transform:skewX(8deg)}
+h3{font-family:'Telegraf';font-weight:800;font-size:13.5px;letter-spacing:1.2px;text-transform:uppercase;margin:20px 0 8px;color:var(--azul-m)}
+p{margin:0 0 10px}
+ol,ul{margin:0 0 10px;padding-left:22px}
+li{margin:0 0 6px}
+strong{font-weight:800}
+.dica{background:rgba(20,180,242,.08);border-left:3px solid var(--azul);border-radius:0;padding:12px 14px;font-size:14.5px;margin:12px 0}
+.alerta{background:#FFF7E6;border-left:3px solid #E0A100;padding:12px 14px;font-size:14.5px;margin:12px 0}
+.indice{display:grid;gap:8px;counter-reset:i;padding:0;list-style:none;margin:0}
+.indice a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);border:1px solid var(--linha);border-radius:12px;padding:11px 14px;font-size:15px;background:#fff}
+.indice a .k{font-family:'Telegraf';font-weight:800;color:var(--azul-m);width:20px}
+.indice a .ok{margin-left:auto;font-size:13px;color:#1F9D55;display:none}
+.indice a.feito .ok{display:inline}
+.tabela{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.tabela td{padding:9px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.tabela td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:12px}
+.leg{display:grid;gap:6px;font-size:14.5px;margin:6px 0 10px}
+.leg div{display:flex;gap:10px}
+.leg span:first-child{width:22px;flex-shrink:0}
+.code{position:relative;margin:10px 0 12px}
+.code pre{margin:0;background:var(--navy-deep);color:#E4ECF7;border-radius:12px;padding:16px 14px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
+.code.aberto pre{max-height:none}
+.code .bar{display:flex;gap:8px;margin-top:8px}
+.code button{flex:1;min-height:44px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;font-family:'Telegraf';font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.code button.copiar{background:var(--navy);color:#fff}
+.feito-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:14px;border:1px dashed var(--linha);border-radius:12px;background:transparent;color:var(--cinza);font:inherit;font-size:14.5px;cursor:pointer}
+.feito-btn[aria-pressed="true"]{border-style:solid;border-color:#1F9D55;color:#1F9D55;background:rgba(31,157,85,.06);font-weight:800}
+.caminhos{display:grid;gap:12px;margin:10px 0}
+.caminho{border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
+.caminho .t{font-family:'Telegraf';font-weight:800;font-size:15px;margin-bottom:4px}
+.caminho.rec{border:2px solid var(--azul)}
+.selo{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:rgba(20,180,242,.12);color:var(--azul-m);padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--navy);color:#fff;text-decoration:none;font-family:'Telegraf';font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
+.cta.sec{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.funil{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;font-size:12.5px;text-align:center}
+.funil div{background:var(--fundo);border:1px solid var(--linha);border-radius:10px;padding:10px 4px;font-weight:800}
+.rodape{text-align:center;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#8A99AD;margin-top:30px}
+@media (max-width:380px){.funil{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="logo.png" alt="Atende Certo IA">
+  <p class="tag">Intelligent Customer Operations</p>
+  <p class="kicker">Onboard · IA + CRM</p>
+  <h1>Seu atendimento com IA, passo a passo</h1>
+  <p class="sub">Tudo o que vimos na reunião, na ordem certa. Volte aqui sempre que precisar.</p>
+</header>
+
+<main>
+
+<section class="card" id="inicio">
+  <h2>Como funciona</h2>
+  <p>Eu crio a sua conta e te mostro o caminho. <strong>Quem monta e cuida da IA é você</strong>, com este guia e com o prompt pronto do passo 5, que faz a parte pesada.</p>
+  <ol class="indice" id="indice">
+    <li><a href="#p1"><span class="k">1</span>Seu acesso<span class="ok">✓ feito</span></a></li>
+    <li><a href="#p2"><span class="k">2</span>Cadastrar usuários<span class="ok">✓ feito</span></a></li>
+    <li><a href="#p3"><span class="k">3</span>Criar departamentos<span class="ok">✓ feito</span></a></li>
+    <li><a href="#p4"><span class="k">4</span>Conectar o WhatsApp<span class="ok">✓ feito</span></a></li>
+    <li><a href="#p5"><span class="k">5</span>Montar a sua IA<span class="ok">✓ feito</span></a></li>
+    <li><a href="#p6"><span class="k">6</span>Decisões inteligentes<span class="ok">✓ feito</span></a></li>
+    <li><a href="#p7"><span class="k">7</span>Testar e ligar<span class="ok">✓ feito</span></a></li>
+    <li><a href="#p8"><span class="k">8</span>Seu plano e suporte<span class="ok">✓ feito</span></a></li>
+  </ol>
+</section>
+
+<section class="card" id="p1">
+  <h2><span class="n"><b>1</b></span>Seu acesso</h2>
+  <p>Você recebe no WhatsApp o <strong>link do sistema</strong>, o seu <strong>e-mail de login</strong> e uma <strong>senha provisória</strong>.</p>
+  <ol>
+    <li>Abra o link no computador. O celular serve pra acompanhar conversas, mas a montagem é bem melhor na tela grande.</li>
+    <li>Entre com o e-mail e a senha que te mandei.</li>
+    <li>Troque a senha por uma sua.</li>
+    <li>Salve o link nos favoritos do navegador.</li>
+  </ol>
+  <button class="feito-btn" data-passo="p1" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<section class="card" id="p2">
+  <h2><span class="n"><b>2</b></span>Cadastrar usuários</h2>
+  <p>Usuário é cada pessoa da sua equipe que vai atender pelo sistema. <strong>Seu plano inclui até 5.</strong></p>
+  <ol>
+    <li>Vá na área de <strong>Usuários</strong> e clique pra adicionar.</li>
+    <li>Preencha nome, e-mail e senha de cada pessoa.</li>
+    <li>Escolha o que cada um enxerga: <strong>os leads do departamento dele</strong> ou <strong>só os leads atribuídos a ele</strong>. Cada usuário fica com uma dessas duas opções.</li>
+    <li>Quem é gestor e precisa ver tudo fica com a permissão de ver todos os leads.</li>
+  </ol>
+  <div class="dica">Comece só com quem vai atender de verdade. Dá pra incluir mais gente depois.</div>
+  <button class="feito-btn" data-passo="p2" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<section class="card" id="p3">
+  <h2><span class="n"><b>3</b></span>Criar departamentos</h2>
+  <p>Departamento é o setor pra onde a IA manda o cliente quando precisa de uma pessoa. Exemplos: <strong>Comercial</strong>, <strong>Atendimento</strong>, <strong>Financeiro</strong>.</p>
+  <ol>
+    <li>Vá na área de <strong>Departamentos</strong> e crie os setores que a sua empresa tem.</li>
+    <li>Dentro de cada departamento, coloque os usuários que fazem parte dele.</li>
+    <li>Anote o nome exato de cada departamento. Você vai usar esses nomes quando montar a IA.</li>
+  </ol>
+  <div class="dica">Empresa pequena? Um departamento só, "Atendimento", já resolve.</div>
+  <button class="feito-btn" data-passo="p3" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<section class="card" id="p4">
+  <h2><span class="n"><b>4</b></span>Conectar o WhatsApp</h2>
+  <p>Seu plano inclui <strong>1 número de WhatsApp</strong>. Existem duas formas de conectar:</p>
+  <div class="caminhos">
+    <div class="caminho">
+      <div class="t">QR Code <span class="selo">sem custo</span></div>
+      <p style="margin:0">Você conecta sozinho em poucos minutos, lendo um código com o celular. Serve pra maioria das empresas que só atendem quem chama.</p>
+    </div>
+    <div class="caminho">
+      <div class="t">API oficial da Meta <span class="selo">taxa única de R$ 300</span></div>
+      <p style="margin:0">Conexão homologada pela Meta, mais estável e com menos risco de bloqueio. Indicada pra quem tem muito volume ou faz disparos. Essa conexão a gente faz junto.</p>
+    </div>
+  </div>
+  <h3>Conectar por QR Code</h3>
+  <ol>
+    <li>No celular, atualize o WhatsApp na loja de aplicativos.</li>
+    <li>No sistema, vá em <strong>Conexões</strong> › <strong>Conectar WhatsApp</strong> e escolha a opção <strong>V2</strong>.</li>
+    <li>No celular, abra o WhatsApp › <strong>Dispositivos conectados</strong> › <strong>Conectar dispositivo</strong> e leia o código da tela. Use o leitor de dentro do WhatsApp, não a câmera do celular.</li>
+    <li>Aguarde. Contatos e histórico podem levar de 15 minutos a algumas horas pra aparecer.</li>
+  </ol>
+  <div class="alerta"><strong>Passo que todo mundo esquece:</strong> depois de conectar, vá nas <strong>Configurações do agente › WhatsApp</strong> e vincule o número ao agente. Sem esse vínculo, a IA não responde ninguém.</div>
+  <div class="dica">Apareceu o erro "WhatsApp sem permissões necessárias"? Desconecte e conecte de novo.</div>
+  <button class="feito-btn" data-passo="p4" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<section class="card" id="p5">
+  <h2><span class="n"><b>5</b></span>Montar a sua IA</h2>
+  <p>A IA é configurada em partes. Entender cada uma ajuda muito:</p>
+  <ul>
+    <li><strong>Personalidade:</strong> quem ela é e como fala.</li>
+    <li><strong>Instruções:</strong> como se comporta na conversa.</li>
+    <li><strong>Regras:</strong> o que pode e o que nunca pode fazer.</li>
+    <li><strong>Etapas:</strong> o roteiro do atendimento. Cada etapa é um assunto e dentro dela ficam as <strong>situações</strong>, cada uma com a mensagem que a IA manda.</li>
+    <li><strong>FAQ:</strong> as perguntas que mais chegam, com a resposta certa.</li>
+  </ul>
+  <p>Você pode montar de dois jeitos:</p>
+  <div class="caminhos">
+    <div class="caminho rec">
+      <div class="t">Caminho A · Prompt pronto <span class="selo">recomendado</span></div>
+      <p style="margin:0">Copie o texto abaixo e cole no <strong>Claude</strong> ou no <strong>ChatGPT</strong>. Ele vai te entrevistar sobre a sua empresa e devolver a IA inteira pronta pra colar no sistema, parte por parte.</p>
+    </div>
+    <div class="caminho">
+      <div class="t">Caminho B · Modelo pra completar</div>
+      <p style="margin:0">Use os modelos mais abaixo e troque tudo o que está entre colchetes pelos dados reais da sua empresa.</p>
+    </div>
+  </div>
+
+  <h3>Caminho A · Prompt montador</h3>
+  <div class="code"><pre id="c-prompt">Você vai me ajudar a montar o agente de IA de atendimento da minha empresa. Ele vai rodar no sistema da Atende Certo IA (Lumen CRM, modelo Básico) e atender meus clientes pelo WhatsApp.
+
+COMO VOCÊ VAI TRABALHAR
+1. Primeiro me entrevista. Faça as perguntas em rodadas curtas (no máximo 4 por vez) e espere eu responder antes da próxima rodada. Não pergunte de novo o que eu já respondi.
+2. Quando tiver tudo, me mostre um RESUMO das etapas (nome de cada etapa e as situações dentro dela, uma linha cada) e espere eu aprovar.
+3. Só depois de aprovado, gere o ESPELHO completo no formato abaixo.
+4. Nunca invente informação da minha empresa (preço, endereço, prazo, link). Se faltar algo, me pergunte.
+
+O QUE VOCÊ PRECISA DESCOBRIR NA ENTREVISTA
+- Nome da empresa, o que ela faz e a cidade/região que atende
+- Produtos ou serviços (com preço, se a IA puder informar)
+- Horário de atendimento e endereço (se tiver)
+- Objetivo principal da IA: agendar, fazer orçamento, vender, tirar dúvidas ou triar e passar pra equipe
+- Quais informações a IA precisa pegar do cliente antes de passar pra equipe
+- Quando a IA deve passar pra um humano e pra qual departamento (ex.: Comercial, Atendimento, Financeiro)
+- O que a IA NUNCA pode responder ou prometer
+- Tom de voz (mais formal ou mais leve) e se pode usar emoji
+- As 5 a 10 perguntas que mais chegam no WhatsApp, com a resposta certa
+- Se vai usar agenda (marcar horário pela IA)
+
+REGRAS DO ESPELHO (siga todas)
+- Modelo Básico: a ETAPA é o assunto; dentro dela ficam os BLOCOS, um pra cada situação.
+- Cada bloco segue esta ordem:
+  📌 Situação: (condição exata, bem específica, ex.: &quot;cliente disse que quer orçamento ou digitou 2&quot;)
+  decisões, uma por linha, com o quadrado da legenda
+  💬 &quot;mensagem que a IA envia, entre aspas&quot;
+  🟥 Interromper Agente (só quando houver, sempre por último, depois da mensagem)
+- Mensagem entre aspas é enviada do jeito que está. Escreva o texto final, curto, com uma pergunta por mensagem.
+- Todo bloco que passa o cliente pra equipe tem: 🟩 Mover: Aguardando, 🟪 Departamento, 🟨 Notificar e termina com 🟥 Interromper Agente.
+- A mesma decisão não se repete dentro da mesma etapa.
+- A IA não pergunta o que o cliente já disse, não repete de volta o que ele falou e, se ele já disse o que quer, vai direto ao ponto.
+- Se o cliente pedir pra falar com uma pessoa, passa na hora, em qualquer etapa.
+- Nada de dado de exemplo ou campo em branco tipo [nome]: use só dados reais que eu te passei.
+- Funil fixo, nessa ordem: Início + IA → Aguardando → Atendimento Humano → Concluído.
+
+LEGENDA DAS DECISÕES (use só estas)
+🟩 Mover para Estágio
+🟨 Notificar Equipe
+🟦 Adicionar Tag
+🟪 Atribuir Departamento · Transferir para Usuário · Transferir para Agente · Rodízio de Usuários
+🟧 Consultar Agenda · Marcar Agenda
+🟫 Atribuir Fonte · Atribuir Produto
+⬜ Enviar em Áudio
+🟥 Interromper Agente
+
+FORMATO DA ENTREGA
+Entregue cada parte num bloco de código separado, nesta ordem, pra eu copiar e colar no sistema:
+1. PERSONALIDADE (curta: função, tom de voz e regra de emoji)
+2. INSTRUÇÕES (como se comportar e quando passar pra equipe)
+3. REGRAS (o que pode e o que não pode, em lista numerada)
+4. FAQ (pergunta e resposta em texto puro, sem asterisco ou negrito)
+5. ETAPAS (todas, no formato de blocos acima)
+6. TESTES: 10 mensagens que eu mando no WhatsApp pra testar, cada uma com o que a IA deve fazer, em uma linha
+
+Antes de me entregar, confira sozinho: todo bloco que passa pra equipe termina com 🟥 Interromper Agente? Toda decisão tem o quadrado? Algum bloco ficou sem mensagem? Corrija o que falhar e me diga em uma linha que conferiu.
+
+Pode começar pela primeira rodada de perguntas.</pre><div class="bar"><button class="copiar" data-alvo="c-prompt">Copiar prompt</button><button class="expandir">Ver tudo</button></div></div>
+  <ol>
+    <li>Cole o prompt numa conversa nova do Claude ou do ChatGPT.</li>
+    <li>Responda as perguntas com calma e com dados reais.</li>
+    <li>Aprove o resumo das etapas.</li>
+    <li>Copie cada parte que ele entregar e cole no campo certo do agente: Personalidade, Instruções, Regras, FAQ e Etapas.</li>
+  </ol>
+
+  <h3>Caminho B · Modelos pra completar</h3>
+  <div class="alerta">Troque <strong>tudo</strong> o que está entre [colchetes]. Nenhum colchete pode sobrar, senão a IA manda isso pro seu cliente.</div>
+  <p><strong>Personalidade</strong></p>
+  <div class="code"><pre id="c-pers">Você é o atendente virtual da [nome da empresa] no WhatsApp. Atende de forma natural, direta e educada, sem parecer robô. Mensagens curtas, uma pergunta por vez. [Pode / Não pode] usar emoji, no máximo um por mensagem.</pre><div class="bar"><button class="copiar" data-alvo="c-pers">Copiar</button></div></div>
+  <p><strong>Instruções</strong></p>
+  <div class="code"><pre id="c-inst">1. Mensagens entre aspas são enviadas do jeito que estão, sem resumir nem reescrever.
+2. Siga a ordem das etapas. Não pule perguntas obrigatórias.
+3. Interprete cada resposta pelo contexto da conversa. &quot;Sim&quot; e &quot;ok&quot; respondem a última pergunta feita.
+4. Nunca pergunte o que o cliente já informou, nem de forma indireta.
+5. Se o cliente já disse exatamente o que quer, vá direto ao objetivo, sem perguntas de triagem.
+6. Não repita de volta o que o cliente acabou de dizer.
+7. Se o cliente pedir pra falar com uma pessoa, encaminhe na hora, em qualquer etapa.</pre><div class="bar"><button class="copiar" data-alvo="c-inst">Copiar</button></div></div>
+  <p><strong>Regras</strong></p>
+  <div class="code"><pre id="c-regras">1. Nunca confirme agendamento, pagamento ou alteração. Quem confirma é a equipe.
+2. Nunca diga quanto tempo a equipe vai demorar. Informe só o horário de atendimento.
+3. Nunca invente informação. Na dúvida, passe pra equipe.
+4. Reclamação ou reação negativa ao preço vai sempre pra equipe, sem argumentar.
+5. &quot;Ok&quot;, &quot;entendi&quot; e &quot;certo&quot; não são desistência.
+6. Fora do horário, continue o atendimento, mas não diga que a equipe responde em seguida.</pre><div class="bar"><button class="copiar" data-alvo="c-regras">Copiar</button></div></div>
+  <p><strong>Etapas (modelo inicial)</strong></p>
+  <div class="code"><pre id="c-etapas">ETAPA — INÍCIO
+
+📌 Situação: cliente mandou a primeira mensagem sem dizer o que precisa
+💬 &quot;Oi! Aqui é da [nome da empresa]. Me conta o que você precisa que eu te direciono certinho.&quot;
+
+📌 Situação: cliente já disse o que quer na primeira mensagem
+💬 &quot;Perfeito!&quot; e siga direto pra etapa do assunto, sem perguntar de novo.
+
+
+ETAPA — [ASSUNTO PRINCIPAL, ex.: ORÇAMENTO]
+
+📌 Situação: cliente quer [assunto], mas ainda não informou [dado 1]
+💬 &quot;Pra eu adiantar aqui: [pergunta do dado 1]?&quot;
+
+📌 Situação: cliente já informou [dado 1] e [dado 2]
+🟦 Tag: [assunto]
+🟩 Mover: Aguardando
+🟪 Departamento: [departamento]
+🟨 Notificar: [equipe]
+💬 &quot;Fechado, já anotei tudo. Vou passar pra nossa equipe seguir com você.&quot;
+🟥 Interromper Agente
+
+
+ETAPA — FALAR COM ATENDENTE
+
+📌 Situação: cliente pediu pra falar com uma pessoa, em qualquer momento
+🟩 Mover: Aguardando
+🟪 Departamento: Atendimento
+🟨 Notificar: equipe de atendimento
+💬 &quot;Claro! Já chamei alguém da equipe pra falar com você.&quot;
+🟥 Interromper Agente
+
+
+ETAPA — FINALIZAÇÃO
+
+📌 Situação: dúvida resolvida só pela IA e o cliente agradeceu ou encerrou
+🟩 Mover: Concluído
+💬 &quot;Por nada! Qualquer coisa é só chamar aqui.&quot;
+</pre><div class="bar"><button class="copiar" data-alvo="c-etapas">Copiar</button><button class="expandir">Ver tudo</button></div></div>
+  <p><strong>FAQ sugerido</strong></p>
+  <div class="code"><pre id="c-faq">1. Qual o horário de atendimento?
+Atendemos de [dias], das [hora] às [hora].
+
+2. Onde vocês ficam?
+Ficamos na [endereço completo]. [Link do Google Maps, se tiver]
+
+3. Vocês atendem na minha região?
+Atendemos [regiões]. Pra outras localidades, fale com a equipe que a gente vê com você.
+
+4. Quais as formas de pagamento?
+Aceitamos [Pix, cartão, boleto...].
+
+5. Quanto custa?
+[Preço ou faixa de preço. Se não puder informar: Depende do que você precisa. Me conta mais que eu passo pra equipe montar seu orçamento.]
+
+6. Qual o prazo?
+[Prazo real de entrega ou de atendimento.]
+
+7. Posso falar com uma pessoa?
+Claro! Já vou te passar pra equipe.</pre><div class="bar"><button class="copiar" data-alvo="c-faq">Copiar</button><button class="expandir">Ver tudo</button></div></div>
+
+  <h3>Como escrever uma boa situação</h3>
+  <ul>
+    <li><strong>Seja específico.</strong> Em vez de "cliente quer orçamento", escreva "cliente disse que quer orçamento ou digitou 2".</li>
+    <li><strong>Mensagem entre aspas</strong> é enviada do jeito que está. Sem aspas, a IA reescreve do jeito dela.</li>
+    <li><strong>Uma pergunta por mensagem.</strong> Duas perguntas juntas confundem o cliente e a IA.</li>
+    <li><strong>Menos etapas é melhor.</strong> Use várias situações dentro da mesma etapa antes de criar uma etapa nova.</li>
+  </ul>
+  <button class="feito-btn" data-passo="p5" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<section class="card" id="p6">
+  <h2><span class="n"><b>6</b></span>Decisões inteligentes</h2>
+  <p>As decisões são os botões que fazem a IA <strong>agir</strong>: mover o cliente no funil, avisar a equipe, colocar etiqueta. No texto das etapas elas aparecem marcadas com um quadrado colorido. No sistema, você troca cada marcação pelo botão correspondente.</p>
+  <div class="leg">
+    <div><span>🟩</span><span><strong>Mover para Estágio</strong> · leva o cliente pra outra fase do funil</span></div>
+    <div><span>🟨</span><span><strong>Notificar Equipe</strong> · avisa alguém da equipe</span></div>
+    <div><span>🟦</span><span><strong>Adicionar Tag</strong> · coloca uma etiqueta no cliente</span></div>
+    <div><span>🟪</span><span><strong>Departamento / Transferir / Rodízio</strong> · manda pro setor ou pessoa certa</span></div>
+    <div><span>🟧</span><span><strong>Consultar / Marcar Agenda</strong> · vê horários e agenda</span></div>
+    <div><span>🟫</span><span><strong>Atribuir Fonte / Produto</strong> · registra de onde veio e o que quer</span></div>
+    <div><span>⬜</span><span><strong>Enviar em Áudio</strong> · responde em áudio</span></div>
+    <div><span>🟥</span><span><strong>Interromper Agente</strong> · a IA para e a equipe assume</span></div>
+  </div>
+  <h3>Como colocar no sistema</h3>
+  <ol>
+    <li>Cole o texto da etapa no agente.</li>
+    <li>Onde estiver uma marcação (ex.: 🟩 Mover: Aguardando), apague a linha e insira o botão da decisão no mesmo lugar, com a mesma escolha.</li>
+    <li>No fim, confira se nenhum quadrado ou nome de decisão sobrou escrito no texto.</li>
+  </ol>
+  <div class="alerta"><strong>Regra de ouro:</strong> o 🟥 Interromper Agente vem sempre por último, depois da mensagem. Se vier antes, a IA para sem executar as outras decisões.</div>
+  <h3>O funil</h3>
+  <div class="funil"><div>Início + IA</div><div>Aguardando</div><div>Atendimento Humano</div><div>Concluído</div></div>
+  <p style="font-size:14.5px;color:var(--cinza)">Toda vez que a IA passar o cliente pra equipe, ele vai pra <strong>Aguardando</strong>. Quando alguém assume, vai pra <strong>Atendimento Humano</strong>.</p>
+  <button class="feito-btn" data-passo="p6" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<section class="card" id="p7">
+  <h2><span class="n"><b>7</b></span>Testar e ligar</h2>
+  <ol>
+    <li>Use um celular que <strong>não</strong> seja o número conectado e mande mensagem como se fosse um cliente.</li>
+    <li>Teste pelo menos: um oi simples, alguém que já diz tudo na primeira mensagem, alguém que pede pra falar com uma pessoa e uma pergunta do FAQ.</li>
+    <li>Se o Caminho A gerou a lista de TESTES, use essa lista.</li>
+    <li>Pra repetir um teste do zero: mande <strong>#sair</strong> na conversa e apague o card da negociação no CRM.</li>
+  </ol>
+  <h3>A IA não respondeu?</h3>
+  <ol>
+    <li>O WhatsApp está conectado?</li>
+    <li>O número está vinculado ao agente (passo 4)?</li>
+    <li>O agente está ativo e sem gatilho, pra responder qualquer mensagem?</li>
+    <li>A IA foi pausada nessa conversa? Remova a pausa no topo da conversa.</li>
+  </ol>
+  <button class="feito-btn" data-passo="p7" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<section class="card" id="p8">
+  <h2><span class="n"><b>8</b></span>Seu plano e suporte</h2>
+  <table class="tabela">
+    <tr><td>Usuários inclusos</td><td>até 5</td></tr>
+    <tr><td>Números de WhatsApp inclusos</td><td>1</td></tr>
+    <tr><td>Créditos de IA por mês</td><td>50 mil</td></tr>
+    <tr><td>Usuário a mais</td><td>R$ 99/mês</td></tr>
+    <tr><td>Número de WhatsApp a mais</td><td>R$ 120/mês</td></tr>
+    <tr><td>Conexão API oficial</td><td>R$ 300 (uma vez)</td></tr>
+    <tr><td>Consultoria pra montar ou ajustar com você</td><td>R$ 250/hora</td></tr>
+  </table>
+  <h3>O que o suporte cobre</h3>
+  <ul>
+    <li>Dúvidas de uso do sistema e problemas de funcionamento.</li>
+    <li>Recursos fora do pacote podem ser liberados, com resposta em até 3 dias úteis.</li>
+    <li>Montar ou reescrever a IA por você é consultoria, cobrada por hora.</li>
+  </ul>
+  <a class="cta sec" href="https://gestao.atendecertoia.com.br/ajudaclienteia-crm/" target="_blank" rel="noopener">Central de ajuda</a>
+  <a class="cta" href="https://wa.me/5591984146292?text=Oi%20Luciano%2C%20estou%20no%20onboard%20do%20IA%20%2B%20CRM%20e%20preciso%20de%20ajuda" target="_blank" rel="noopener">Falar com o suporte</a>
+  <button class="feito-btn" data-passo="p8" aria-pressed="false">Marcar como feito</button>
+</section>
+
+<div class="rodape">Luciano Jr. · Atende Certo IA</div>
+</main>
+
+<script>
+(function(){
+  var KEY='ac-onboard-feito';
+  var feito={};
+  try{feito=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){feito={}}
+  function salva(){try{localStorage.setItem(KEY,JSON.stringify(feito))}catch(e){}}
+  function pinta(){
+    document.querySelectorAll('.feito-btn').forEach(function(b){
+      var on=!!feito[b.dataset.passo];
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.textContent=on?'✓ Feito':'Marcar como feito';
+    });
+    document.querySelectorAll('#indice a').forEach(function(a){
+      a.classList.toggle('feito',!!feito[a.getAttribute('href').slice(1)]);
+    });
+  }
+  document.querySelectorAll('.feito-btn').forEach(function(b){
+    b.addEventListener('click',function(){feito[b.dataset.passo]=!feito[b.dataset.passo];salva();pinta();});
+  });
+  pinta();
+
+  function copiaTexto(t,ok,falha){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){fallback()});}
+    else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='absolute';ta.style.left='-9999px';
+      document.body.appendChild(ta);ta.select();
+      var r=false;try{r=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);(r?ok:falha)();
+    }
+  }
+  document.querySelectorAll('button.copiar').forEach(function(b){
+    var orig=b.textContent;
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.alvo).textContent;
+      copiaTexto(t,function(){b.textContent='✓ Copiado';setTimeout(function(){b.textContent=orig},1800)},
+        function(){b.textContent='Selecione e copie';setTimeout(function(){b.textContent=orig},2500)});
+    });
+  });
+  document.querySelectorAll('button.expandir').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.closest('.code');var on=c.classList.toggle('aberto');b.textContent=on?'Recolher':'Ver tudo';
+    });
+  });
+})();
+</script>
+</body>
+</html>
