@@ -16,7 +16,35 @@ a{color:#fff;text-decoration:none}a:hover{opacity:.85}
 .ph span{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:30px;color:#fff;opacity:.9}
 h1{font-size:clamp(44px,8vw,76px)!important}
 @media(max-width:700px){header nav{display:none!important} header{padding:10px 16px!important} header img{height:40px!important} section{padding-left:16px!important;padding-right:16px!important} form{grid-template-columns:1fr!important} .hero-bg{background-image:linear-gradient(180deg,rgba(8,8,9,.75),rgba(8,8,9,.9)),url(showroom.jpg)!important;padding-top:72px!important;padding-bottom:72px!important}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+.ttl{margin:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:clamp(38px,6vw,52px);line-height:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;font:600 15px Inter,sans-serif;padding:11px 18px;min-height:44px;border-radius:999px;border:1.5px solid #d4d4d8;background:#fff;color:#111;cursor:pointer}
+.tab[aria-pressed="true"]{background:#0b0b0c;border-color:#0b0b0c;color:#fff}
+.tab:focus-visible,.card:focus-visible,summary:focus-visible{outline:3px solid #E31E24;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;font-family:Inter,sans-serif;color:#111;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.card.dark{background:#0b0b0c;color:#fff}
+.ci{padding:18px;display:flex;flex-direction:column;gap:6px}
+.tg{font-size:12px;color:#E31E24;font-weight:600}.card.dark .tg{color:#ff6b6f}
+.nm{font-size:20px}.pr{font-size:14px;color:#52525b}.card.dark .pr{color:#c9c9cc}.pr b{font-size:18px;color:inherit}.card .pr b{color:#111}.card.dark .pr b{color:#fff}
+.vd{color:#E31E24;font-weight:600;font-size:15px;padding-top:6px}.card.dark .vd{color:#ff6b6f}
+.swipe{display:none;margin:0;color:#71717a;font-size:13px}
+.faq details{border-bottom:1.5px solid #e4e4e7}
+.faq summary{cursor:pointer;list-style:none;padding:20px 36px 20px 0;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;color:#E31E24;font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 20px;color:#52525b;font-size:16px;line-height:1.55}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,92vw);overflow:hidden;font-family:Inter,sans-serif}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:26px;cursor:pointer}
+.fb{padding:22px;display:flex;flex-direction:column;gap:8px}.fb h3{margin:0;font-size:26px}
+.fr{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:#52525b}.fr b{color:#111;font-size:19px}
+.fb p{margin:0;font-size:16px;line-height:1.5}.fb .fn2{font-size:12.5px;color:#71717a}
+.wbtn{margin-top:8px;text-align:center;background:#E31E24;color:#fff!important;font-weight:600;padding:15px;border-radius:999px}
+@media(max-width:700px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.card{flex:0 0 80%;scroll-snap-align:start}.swipe{display:block}}
 </style>
 </head>
 <body>
@@ -25,7 +53,7 @@ h1{font-size:clamp(44px,8vw,76px)!important}
 <header style="background: #0b0b0c; color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 5">
   <img src="logo.png" alt="Direct Jet Náutica" style="height: 52px; width: auto">
   <nav style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 500">
-    <a href="#modelos">Jets</a><a href="#canam">Quadriciclos e UTVs</a><a href="#servicos">Oficina e peças</a><a href="#marina">Marina</a><a href="#contato">Contato</a>
+    <a href="#modelos">Jets</a><a href="#canam">Quadriciclos e UTVs</a><a href="#servicos">Oficina e peças</a><a href="#marina">Marina</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
   </nav>
   <div style="display: flex; gap: 10px; align-items: center">
     <a href="tel:+5591996036780" style="font-size: 14px; color: #c9c9cc">(91) 99603-6780</a>
@@ -46,68 +74,29 @@ h1{font-size:clamp(44px,8vw,76px)!important}
 </section>
 
 <section id="modelos" style="padding: 88px 24px; background: #f4f4f5">
-  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
       <div>
-        <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-size: 52px; line-height: 1">Linha Sea-Doo 2027</h2>
-        <p style="margin: 8px 0 0; color: #52525b; font-size: 16px">Do primeiro jet ao topo de linha de 350 hp.</p>
+        <h2 class="ttl">Linha Sea-Doo 2027</h2>
+        <p style="margin: 8px 0 0; color: #52525b; font-size: 16px">Escolha pelo uso e toque no jet pra ver os detalhes.</p>
       </div>
       <p style="margin: 0; color: #52525b; font-size: 13px; max-width: 380px">Preço sugerido BRP, tabela de novembro de 2026. Frete, preparação e acessórios à parte. Valor final com o consultor.</p>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px">
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>Spark X Trixx</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Entrada · manobras</span><h3 style="margin: 0; font-size: 20px">Spark X Trixx</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 89.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>GTI 130</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Família · passeio</span><h3 style="margin: 0; font-size: 20px">GTI 130</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 103.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>GTI SE</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Família · mais conforto</span><h3 style="margin: 0; font-size: 20px">GTI SE 130</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 112.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>Wake 170</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Wake · esqui · boia</span><h3 style="margin: 0; font-size: 20px">Wake 170</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 134.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>GTX 170</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Conforto · passeio longo</span><h3 style="margin: 0; font-size: 20px">GTX 170</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 153.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>Wake Pro 230</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Wake · mais potência</span><h3 style="margin: 0; font-size: 20px">Wake Pro 230</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 167.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>FishPro Trophy</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Pesca</span><h3 style="margin: 0; font-size: 20px">FishPro Trophy 170</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 189.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>RXT-X 350</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Desempenho · 350 hp</span><h3 style="margin: 0; font-size: 20px">RXT-X 350</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 199.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>GTX Limited 350</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #E31E24; font-weight: 600">Topo de linha · conforto</span><h3 style="margin: 0; font-size: 20px">GTX Limited 350</h3><p style="margin: 0; color: #52525b; font-size: 14px">a partir de <b style="color: #111; font-size: 18px">R$ 208.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #E31E24; font-weight: 600; font-size: 15px; padding-top: 10px">Quero saber mais →</a></div>
-      </article>
-      <article style="background: #0b0b0c; color: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-        <div class="ph" aria-hidden="true"><span>RXP-X Senna 350</span></div>
-        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 12px; color: #ff6b6f; font-weight: 600">Edição limitada</span><h3 style="margin: 0; font-size: 20px">RXP-X Senna 350</h3><p style="margin: 0; color: #c9c9cc; font-size: 14px">a partir de <b style="color: #fff; font-size: 18px">R$ 229.990</b></p><a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" style="margin-top: auto; color: #ff6b6f; font-weight: 600; font-size: 15px; padding-top: 10px">Consultar disponibilidade →</a></div>
-      </article>
+    <div class="tabs" role="group" aria-label="Filtrar por uso"><button type="button" class="tab" data-f="todos" aria-pressed="true">Todos</button><button type="button" class="tab" data-f="entrada" aria-pressed="false">Primeiro jet</button><button type="button" class="tab" data-f="familia" aria-pressed="false">Família</button><button type="button" class="tab" data-f="desempenho" aria-pressed="false">Desempenho</button><button type="button" class="tab" data-f="pesca" aria-pressed="false">Pesca</button><button type="button" class="tab" data-f="wake" aria-pressed="false">Wake e boia</button></div>
+    <div class="cards" id="cards">
+<button type="button" class="card" data-i="0" data-uso="entrada"><div class="ph" aria-hidden="true"><span>Spark X Trixx</span></div><div class="ci"><span class="tg">Primeiro jet · manobras</span><b class="nm">Spark X Trixx</b><span class="pr">a partir de <b>R$ 89.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="1" data-uso="entrada familia"><div class="ph" aria-hidden="true"><span>GTI 130</span></div><div class="ci"><span class="tg">Família · passeio</span><b class="nm">GTI 130</b><span class="pr">a partir de <b>R$ 103.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="2" data-uso="familia"><div class="ph" aria-hidden="true"><span>GTI SE 130</span></div><div class="ci"><span class="tg">Família · mais conforto</span><b class="nm">GTI SE 130</b><span class="pr">a partir de <b>R$ 112.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="3" data-uso="wake"><div class="ph" aria-hidden="true"><span>Wake 170</span></div><div class="ci"><span class="tg">Wake · esqui · boia</span><b class="nm">Wake 170</b><span class="pr">a partir de <b>R$ 134.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="4" data-uso="familia"><div class="ph" aria-hidden="true"><span>GTX 170</span></div><div class="ci"><span class="tg">Conforto · passeio longo</span><b class="nm">GTX 170</b><span class="pr">a partir de <b>R$ 153.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="5" data-uso="wake"><div class="ph" aria-hidden="true"><span>Wake Pro 230</span></div><div class="ci"><span class="tg">Wake · mais potência</span><b class="nm">Wake Pro 230</b><span class="pr">a partir de <b>R$ 167.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="6" data-uso="familia"><div class="ph" aria-hidden="true"><span>Explorer Pro 230</span></div><div class="ci"><span class="tg">Aventura · viagens longas</span><b class="nm">Explorer Pro 230</b><span class="pr">a partir de <b>R$ 177.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="7" data-uso="pesca"><div class="ph" aria-hidden="true"><span>FishPro Trophy 170</span></div><div class="ci"><span class="tg">Pesca</span><b class="nm">FishPro Trophy 170</b><span class="pr">a partir de <b>R$ 189.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="8" data-uso="desempenho"><div class="ph" aria-hidden="true"><span>RXT-X 350</span></div><div class="ci"><span class="tg">Desempenho · água agitada</span><b class="nm">RXT-X 350</b><span class="pr">a partir de <b>R$ 199.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card" data-i="9" data-uso="familia desempenho"><div class="ph" aria-hidden="true"><span>GTX Limited 350</span></div><div class="ci"><span class="tg">Topo de linha · conforto</span><b class="nm">GTX Limited 350</b><span class="pr">a partir de <b>R$ 208.990</b></span><span class="vd">Ver detalhes →</span></div></button>
+<button type="button" class="card dark" data-i="10" data-uso="desempenho"><div class="ph" aria-hidden="true"><span>RXP-X Senna 350</span></div><div class="ci"><span class="tg">Edição limitada</span><b class="nm">RXP-X Senna 350</b><span class="pr">a partir de <b>R$ 229.990</b></span><span class="vd">Ver detalhes →</span></div></button>
     </div>
-  </div>
-</section>
-
-<section style="padding: 80px 24px; background: #fff">
-  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
-    <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-size: 48px; line-height: 1">Qual jet combina com você?</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-      <div style="border: 1.5px solid #e4e4e7; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 18px">Passeio em família</b><p style="margin: 0; color: #52525b; font-size: 15px; line-height: 1.5">GTI, GTI SE e GTX: estáveis, confortáveis e com espaço pra levar todo mundo.</p></div>
-      <div style="border: 1.5px solid #e4e4e7; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 18px">Desempenho</b><p style="margin: 0; color: #52525b; font-size: 15px; line-height: 1.5">RXT-X e RXP-X, com 350 hp, pra quem quer aceleração e curva.</p></div>
-      <div style="border: 1.5px solid #e4e4e7; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 18px">Pesca</b><p style="margin: 0; color: #52525b; font-size: 15px; line-height: 1.5">FishPro, com espaço pra equipamento, viveiro e navegação.</p></div>
-      <div style="border: 1.5px solid #e4e4e7; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 18px">Wake, esqui e boia</b><p style="margin: 0; color: #52525b; font-size: 15px; line-height: 1.5">Wake e Wake Pro, com suporte de prancha e modo esqui.</p></div>
-    </div>
+    <p class="swipe">Arraste pro lado pra ver mais modelos</p>
   </div>
 </section>
 
@@ -150,6 +139,22 @@ h1{font-size:clamp(44px,8vw,76px)!important}
   </div>
 </section>
 
+<section id="duvidas" style="padding: 80px 24px; background: #fff">
+  <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+    <h2 class="ttl">Dúvidas frequentes</h2>
+    <div class="faq">
+<details><summary>Onde fica a loja?</summary><p>Avenida Bernardo Sayão, 5304, no Guamá, em Belém.</p></details>
+<details><summary>Quais marcas vocês vendem?</summary><p>Somos concessionária autorizada BRP: jets Sea-Doo e quadriciclos e UTVs Can-Am.</p></details>
+<details><summary>Tem garantia?</summary><p>Os jets novos 2027 têm 1 ano de garantia limitada BRP. O consultor te explica os detalhes.</p></details>
+<details><summary>Vocês financiam?</summary><p>Sim, trabalhamos com financiamento. Entrada, prazo e parcelas o consultor simula com você.</p></details>
+<details><summary>O preço inclui frete e preparação?</summary><p>Os valores do site são o preço sugerido de tabela da BRP. Frete, preparação e acessórios são à parte, e o consultor te passa o valor final.</p></details>
+<details><summary>Aceitam meu usado na troca?</summary><p>Aceitamos. A avaliação é feita pessoalmente por um dos sócios, depois de ver o equipamento.</p></details>
+<details><summary>Vocês têm seminovos?</summary><p>Temos, de água e de terra. O consultor te mostra o que está disponível.</p></details>
+<details><summary>Precisa de habilitação para pilotar jet?</summary><p>Sim, é preciso a habilitação de motonauta da Marinha. Nosso time pode te orientar.</p></details>
+    </div>
+  </div>
+</section>
+
 <section id="contato" style="padding: 88px 24px; background: #f4f4f5">
   <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px">
     <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px">
@@ -180,6 +185,7 @@ h1{font-size:clamp(44px,8vw,76px)!important}
 
 <a href="https://wa.me/559184023888?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Direct%20Jet" aria-label="Falar no WhatsApp" style="position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; z-index: 9"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
+<dialog id="ficha" aria-labelledby="fn"><button type="button" class="x" id="fx" aria-label="Fechar">×</button><div class="ph" aria-hidden="true"><span id="fph"></span></div><div class="fb"><span class="tg" id="ft"></span><h3 id="fn"></h3><div class="fr"><span id="fhp"></span><span>a partir de <b id="fp"></b></span></div><p id="fd"></p><p class="fn2">Preço sugerido BRP, tabela de novembro de 2026. Frete, preparação e acessórios à parte.</p><a id="fw" class="wbtn" href="#">Quero este jet no WhatsApp</a></div></dialog>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
@@ -187,6 +193,28 @@ document.getElementById('f').addEventListener('submit',function(e){
   var t='Olá, vim pelo site da Direct Jet.\nNome: '+v('nome')+'\nTelefone: '+v('tel')+'\nInteresse: '+v('int')+'\nPrefere contato por: '+v('pref')+(v('msg')?'\nMensagem: '+v('msg'):'');
   window.open('https://wa.me/559184023888?text='+encodeURIComponent(t),'_blank');
 });
+
+{
+var M=[["Spark X Trixx", "Primeiro jet · manobras", 89990, "110 hp", "O de entrada, leve e fácil de pilotar, com motor novo de 110 hp. Feito pra quem quer brincar e fazer manobras."], ["GTI 130", "Família · passeio", 103990, "130 hp", "Versátil e estável, bom pra passeio em família e pra puxar boia. Ótima escolha pro primeiro jet."], ["GTI SE 130", "Família · mais conforto", 112990, "130 hp", "Mais conforto e plataforma traseira maior. Também na versão 170, a partir de R$ 119.990."], ["Wake 170", "Wake · esqui · boia", 134990, "170 hp", "Feito pra puxar wakeboard, esqui e boia, com suporte de prancha e modo esqui."], ["GTX 170", "Conforto · passeio longo", 153990, "170 hp", "Conforto pra passeio longo com a família. Também na versão 230, a partir de R$ 162.990."], ["Wake Pro 230", "Wake · mais potência", 167990, "230 hp", "O Wake mais completo, com mais potência e estabilidade pra reboque."], ["Explorer Pro 230", "Aventura · viagens longas", 177990, "230 hp", "Pra viagens longas e aventura, com muito espaço de carga."], ["FishPro Trophy 170", "Pesca", 189990, "170 hp", "Feito pra pesca, com viveiro, espaço pra equipamento e navegação."], ["RXT-X 350", "Desempenho · água agitada", 199990, "350 hp", "Alto desempenho com mais estabilidade pra água agitada."], ["GTX Limited 350", "Topo de linha · conforto", 208990, "350 hp", "Topo de linha em conforto e luxo, com 350 hp."], ["RXP-X Senna 350", "Edição limitada", 229990, "350 hp", "Edição limitada em homenagem ao Ayrton Senna, com poucas unidades no mundo. Disponibilidade com o consultor."]], W='https://wa.me/559184023888';
+var tabs=document.querySelectorAll('.tab'), cards=document.querySelectorAll('.card');
+tabs.forEach(function(t){t.addEventListener('click',function(){
+  tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
+  var f=t.dataset.f; cards.forEach(function(c){c.style.display=(f==='todos'||c.dataset.uso.split(' ').indexOf(f)>-1)?'':'none'});
+  document.getElementById('cards').scrollLeft=0;
+});});
+var dlg=document.getElementById('ficha');
+function brl(v){return 'R$ '+v.toLocaleString('pt-BR')}
+cards.forEach(function(c){c.addEventListener('click',function(){
+  var m=M[+c.dataset.i];
+  document.getElementById('fph').textContent=m[0];document.getElementById('fn').textContent=m[0];
+  document.getElementById('ft').textContent=m[1];document.getElementById('fp').textContent=brl(m[2]);
+  document.getElementById('fhp').textContent=m[3];document.getElementById('fd').textContent=m[4];
+  document.getElementById('fw').href=W+'?text='+encodeURIComponent('Olá, vim pelo site da Direct Jet e tenho interesse no '+m[0]+'.');
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+});});
+document.getElementById('fx').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+}
 </script>
 </body>
 </html>
